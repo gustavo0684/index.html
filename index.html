@@ -3,56 +3,92 @@
 <head>
   <meta charset="UTF-8">
   <title>Controle de Caixa</title>
+
   <style>
     body {
       font-family: Arial, sans-serif;
-      background: #f4f4f4;
-      padding: 20px;
+      margin: 0;
+      min-height: 100vh;
+
+      /* FUNDO COM CHURROS */
+      background-image: 
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+        url("https://images.unsplash.com/photo-1604909053191-2a4b9eec9c4b");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
     }
+
     .container {
       max-width: 400px;
-      margin: auto;
-      background: #fff;
+      margin: 60px auto;
+      background: rgba(255, 255, 255, 0.95);
       padding: 20px;
-      border-radius: 8px;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
     }
+
     h2 {
       text-align: center;
+      margin-bottom: 10px;
     }
+
+    .data {
+      text-align: center;
+      font-weight: bold;
+      margin-bottom: 15px;
+      color: #444;
+    }
+
     input, select, button {
       width: 100%;
       padding: 10px;
       margin-top: 8px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
     }
+
     button {
-      background: #000;
+      background: #3b1f0f;
       color: #fff;
       border: none;
       cursor: pointer;
+      font-weight: bold;
     }
+
     button:hover {
       opacity: 0.9;
     }
+
     .hidden {
       display: none;
     }
+
     ul {
       list-style: none;
       padding: 0;
+      margin-top: 10px;
+      max-height: 200px;
+      overflow-y: auto;
     }
+
     li {
-      border-bottom: 1px solid #ccc;
-      padding: 5px 0;
+      border-bottom: 1px solid #ddd;
+      padding: 6px 0;
+      font-size: 14px;
     }
+
     .saldo {
       font-weight: bold;
       margin-top: 10px;
       text-align: center;
+      font-size: 16px;
     }
   </style>
 </head>
 <body>
 
+<!-- LOGIN -->
 <div class="container" id="login">
   <h2>Login</h2>
   <input type="text" id="user" placeholder="Usuário">
@@ -60,8 +96,11 @@
   <button onclick="login()">Entrar</button>
 </div>
 
+<!-- APP -->
 <div class="container hidden" id="app">
   <h2>Controle de Caixa</h2>
+
+  <div class="data" id="dataAtual"></div>
 
   <input type="number" id="valor" placeholder="Valor (R$)">
   
@@ -94,6 +133,7 @@
     if (u === USUARIO && p === SENHA) {
       document.getElementById("login").classList.add("hidden");
       document.getElementById("app").classList.remove("hidden");
+      mostrarData();
       atualizar();
     } else {
       alert("Usuário ou senha incorretos");
@@ -139,7 +179,26 @@
       lista.appendChild(li);
     });
 
-    document.getElementById("saldo").textContent = "Saldo: R$ " + saldo.toFixed(2);
+    document.getElementById("saldo").textContent =
+      "Saldo: R$ " + saldo.toFixed(2);
+  }
+
+  function mostrarData() {
+    const agora = new Date();
+
+    const dias = [
+      "Domingo","Segunda-feira","Terça-feira",
+      "Quarta-feira","Quinta-feira","Sexta-feira","Sábado"
+    ];
+
+    const meses = [
+      "Janeiro","Fevereiro","Março","Abril","Maio","Junho",
+      "Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"
+    ];
+
+    const texto = `${dias[agora.getDay()]}, ${agora.getDate()} de ${meses[agora.getMonth()]} de ${agora.getFullYear()}`;
+
+    document.getElementById("dataAtual").textContent = texto;
   }
 </script>
 
