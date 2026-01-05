@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Controle de Caixa</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+    .container {
+      max-width: 400px;
+      margin: auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    h2 {
+      text-align: center;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 8px;
+    }
+    button {
+      background: #000;
+      color: #fff;
+      border: none;
+      cursor: pointer;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .hidden {
+      display: none;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      border-bottom: 1px solid #ccc;
+      padding: 5px 0;
+    }
+    .saldo {
+      font-weight: bold;
+      margin-top: 10px;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container" id="login">
+  <h2>Login</h2>
+  <input type="text" id="user" placeholder="Usuário">
+  <input type="password" id="pass" placeholder="Senha">
+  <button onclick="login()">Entrar</button>
+</div>
+
+<div class="container hidden" id="app">
+  <h2>Controle de Caixa</h2>
+
+  <input type="number" id="valor" placeholder="Valor (R$)">
+  
+  <select id="tipo">
+    <option value="entrada">Entrada</option>
+    <option value="saida">Saída</option>
+  </select>
+
+  <input type="text" id="motivo" placeholder="Motivo">
+
+  <button onclick="registrar()">Registrar</button>
+
+  <div class="saldo" id="saldo"></div>
+
+  <ul id="lista"></ul>
+
+  <button onclick="logout()">Sair</button>
+</div>
+
+<script>
+  const USUARIO = "admin";
+  const SENHA = "1234";
+
+  let registros = JSON.parse(localStorage.getItem("registros")) || [];
+
+  function login() {
+    const u = document.getElementById("user").value;
+    const p = document.getElementById("pass").value;
+
+    if (u === USUARIO && p === SENHA) {
+      document.getElementById("login").classList.add("hidden");
+      document.getElementById("app").classList.remove("hidden");
+      atualizar();
+    } else {
+      alert("Usuário ou senha incorretos");
+    }
+  }
+
+  function logout() {
+    document.getElementById("app").classList.add("hidden");
+    document.getElementById("login").classList.remove("hidden");
+  }
+
+  function registrar() {
+    const valor = parseFloat(document.getElementById("valor").value);
+    const tipo = document.getElementById("tipo").value;
+    const motivo = document.getElementById("motivo").value;
+
+    if (!valor || !motivo) {
+      alert("Preencha todos os campos");
+      return;
+    }
+
+    registros.push({ valor, tipo, motivo });
+    localStorage.setItem("registros", JSON.stringify(registros));
+
+    document.getElementById("valor").value = "";
+    document.getElementById("motivo").value = "";
+
+    atualizar();
+  }
+
+  function atualizar() {
+    const lista = document.getElementById("lista");
+    lista.innerHTML = "";
+
+    let saldo = 0;
+
+    registros.forEach(r => {
+      if (r.tipo === "entrada") saldo += r.valor;
+      else saldo -= r.valor;
+
+      const li = document.createElement("li");
+      li.textContent = `${r.tipo.toUpperCase()} - R$ ${r.valor.toFixed(2)} - ${r.motivo}`;
+      lista.appendChild(li);
+    });
+
+    document.getElementById("saldo").textContent = "Saldo: R$ " + saldo.toFixed(2);
+  }
+</script>
+
+</body>
+</html>
